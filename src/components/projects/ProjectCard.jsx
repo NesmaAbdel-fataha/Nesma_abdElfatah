@@ -19,6 +19,17 @@ export default function ProjectCard({ project, index = 0 }) {
 
       {/* Main content wrapper */}
       <div className="flex flex-col">
+        {/* Project Image */}
+        {project.image && (
+          <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl border border-slate-100/50 dark:border-slate-800/50">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        )}
+
         {/* Category & Title */}
         <div className="flex items-center justify-between">
           <span className={`rounded-md px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${isDark ? 'bg-orange-500/10 text-orange-400' : 'bg-orange-50 text-orange-700'}`}>

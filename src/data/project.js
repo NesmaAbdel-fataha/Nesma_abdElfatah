@@ -1,6 +1,15 @@
+import smartbiteImg from '../assets/food.png';
+import accountingImg from '../assets/ad1.png';
+import usersImg from '../assets/crud.png';
+import eduhubImg from '../assets/eduh.png';
+import donationImg from '../assets/donation.jfif';
+import movieImg from '../assets/mv1.png';
+import codementorImg from '../assets/codeM1.png';
+
 export const projects = [
   {
     title: 'SmartBite',
+    image: smartbiteImg,
     category: 'Full Stack',
     slug: 'smartbite',
     featured: true,
@@ -24,6 +33,7 @@ export const projects = [
   },
   {
     title: 'Accounting Company Website',
+    image: accountingImg,
     category: 'Frontend',
     slug: 'accounting-company',
     description:
@@ -46,6 +56,7 @@ export const projects = [
   },
   {
     title: 'Users Management App',
+    image: usersImg,
     category: 'Full Stack',
     slug: 'users-management',
     description:
@@ -68,6 +79,7 @@ export const projects = [
   },
   {
     title: 'Educational Website',
+    image: eduhubImg,
     category: 'Frontend',
     slug: 'eduhub',
     description:
@@ -90,6 +102,7 @@ export const projects = [
   },
   {
     title: 'Donation Platform',
+    image: donationImg,
     category: 'Backend',
     slug: 'donation-platform',
     description:
@@ -111,6 +124,7 @@ export const projects = [
   },
   {
   title: 'Movie App',
+  image: movieImg,
   category: 'Frontend',
   slug: 'movie-app',
   description:
@@ -167,6 +181,7 @@ export const projects = [
 },
  {
   title: 'CodeMentor',
+  image: codementorImg,
   category: 'Frontend',
   slug: 'codementor',
   description:
