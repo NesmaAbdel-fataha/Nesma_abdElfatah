@@ -40,31 +40,14 @@ export default function CaseStudy() {
     return projects[nextIdx];
   }, [projectIndex]);
 
-  // Load project screenshots dynamically from assets
+  // Project galleries are defined with their projects so screenshots have a
+  // predictable order and are not dependent on asset file-name conventions.
   const gallery = useMemo(() => {
     if (!project) return [];
-    try {
-      const modules = import.meta.glob('../../assets/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}', { eager: true });
-      const allImages = Object.entries(modules)
-        .map(([path, mod]) => ({
-          src: mod.default?.src ?? mod.default ?? path,
-          name: path.split('/').pop()
-        }));
-
-      if (project.slug === 'smartbite') {
-        // Return SmartBite screenshots
-        return allImages.filter((item) => /agent|order|notif|ai/i.test(item.name));
-      }
-      
-      // Look for any image named with the project slug
-      const matched = allImages.filter((item) => new RegExp(project.slug, 'i').test(item.name));
-      if (matched.length > 0) return matched;
-
-      return [];
-    } catch (e) {
-      console.error('Error importing screenshots', e);
-      return [];
-    }
+    return (project.gallery || []).map((src, index) => ({
+      src,
+      name: `${project.title} screenshot ${index + 1}`,
+    }));
   }, [project]);
 
   const [activeImage, setActiveImage] = useState(0);

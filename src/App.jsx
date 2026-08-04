@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, BrainCircuit, Code2, Download, Mail, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, BrainCircuit, Code2, Download, Mail, Sparkles, X } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Navv from './components/Navv';
@@ -29,6 +29,7 @@ function HomePage() {
   const { theme } = useTheme();
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   useEffect(() => {
     const sections = ['home', 'about', 'services', 'projects', 'skills', 'experience', 'certificates', 'contact']
@@ -51,6 +52,17 @@ function HomePage() {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!selectedCertificate) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setSelectedCertificate(null);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [selectedCertificate]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -263,13 +275,30 @@ function HomePage() {
 
         <section id="certificates" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <SectionHeading eyebrow="Certificates" title="Credentials that support my engineering journey." description="I continue to strengthen my skills through structured training and practical project work." />
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {profileData.certificates.map((certificate) => (
-              <div key={certificate.title} className={`rounded-[24px] border p-6 shadow-sm ${isDark ? 'border-slate-800 bg-slate-900/80' : 'border-slate-200 bg-white'}`}>
-                <h3 className={`text-lg font-semibold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>{certificate.title}</h3>
-                <p className={`mt-2 text-sm font-medium ${isDark ? 'text-orange-300' : 'text-orange-700'}`}>{certificate.issuer}</p>
-                <p className={`mt-3 text-sm leading-7 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{certificate.summary}</p>
-              </div>
+              <button
+                key={certificate.title}
+                type="button"
+                onClick={() => setSelectedCertificate(certificate)}
+                aria-haspopup="dialog"
+                aria-label={`Open ${certificate.title} certificate`}
+                className={`group overflow-hidden rounded-[24px] border text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${isDark ? 'border-slate-800 bg-slate-900/80 focus-visible:ring-offset-slate-950' : 'border-slate-200 bg-white focus-visible:ring-offset-[#FFFBF5]'}`}
+              >
+                <div className={`aspect-[4/3] overflow-hidden border-b p-2 ${isDark ? 'border-slate-800 bg-slate-950/60' : 'border-slate-100 bg-orange-50/40'}`}>
+                  <img
+                    src={certificate.image}
+                    alt={certificate.alt}
+                    loading="lazy"
+                    className="h-full w-full rounded-[16px] object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className={`text-base font-semibold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>{certificate.title}</h3>
+                  <p className={`mt-2 text-sm font-medium ${isDark ? 'text-orange-300' : 'text-orange-700'}`}>{certificate.issuer}</p>
+                  <p className={`mt-1 text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{certificate.date}</p>
+                </div>
+              </button>
             ))}
           </div>
         </section>
@@ -315,6 +344,45 @@ function HomePage() {
       </footer>
 
       <ScrollToTop />
+
+      <AnimatePresence>
+        {selectedCertificate && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedCertificate.title} certificate`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md"
+            onClick={() => setSelectedCertificate(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              className="relative w-full max-w-5xl rounded-[28px] border border-white/10 bg-slate-900/90 p-2.5 shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedCertificate(null)}
+                aria-label="Close certificate preview"
+                className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+              >
+                <X className="h-4 w-4" />
+                Close
+              </button>
+              <img
+                src={selectedCertificate.image}
+                alt={selectedCertificate.alt}
+                className="max-h-[82vh] w-full rounded-[20px] object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -337,4 +405,3 @@ function App() {
 }
 
 export default App;
-

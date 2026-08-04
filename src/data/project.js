@@ -5,11 +5,59 @@ import eduhubImg from '../assets/eduh.png';
 import donationImg from '../assets/donation.jfif';
 import movieImg from '../assets/mv1.png';
 import codementorImg from '../assets/codeM1.png';
+import smartBiteAgentImg from '../assets/agent.PNG';
+import smartBiteAssistantImg from '../assets/ai asstent.PNG';
+import smartBiteDashboardImg from '../assets/nng.PNG';
+import smartBiteNotificationsImg from '../assets/notif.PNG';
+import smartBiteOrdersImg from '../assets/order.PNG';
+import eduHubScreenshotImg from '../assets/eduhub.PNG';
+import movieScreenshot1Img from '../assets/mov1.PNG';
+import movieScreenshot2Img from '../assets/mov2.PNG';
+import movieScreenshot3Img from '../assets/mov3.PNG';
+import movieScreenshot4Img from '../assets/mov4.PNG';
+import movieScreenshot5Img from '../assets/mov5.PNG';
+import movieScreenshot6Img from '../assets/mov6.PNG';
+import movieScreenshot7Img from '../assets/mov7.PNG';
+import movieScreenshot8Img from '../assets/mov8.PNG';
+import codeMentorScreenshot1Img from '../assets/mecd.PNG';
+import codeMentorScreenshot2Img from '../assets/meced2.PNG';
+import codeMentorScreenshot3Img from '../assets/meced3.PNG';
+import codeMentorScreenshot4Img from '../assets/meced4.PNG';
+import codeMentorScreenshot5Img from '../assets/meced5.PNG';
+import codeMentorScreenshot6Img from '../assets/meced6.PNG';
+import codeMentorScreenshot7Img from '../assets/meced7.PNG';
+import codeMentorScreenshot8Img from '../assets/meced8.PNG';
+import codeMentorScreenshot9Img from '../assets/meced9.PNG';
+import codeMentorScreenshot10Img from '../assets/meced10.PNG';
+import accountingScreenshot1Img from '../assets/2026-01-20 14 46 37vv.jpg';
+import accountingScreenshot2Img from '../assets/ab.jpg';
+import accountingScreenshot3Img from '../assets/mmmm.jpg';
+import atharImg from '../assets/atharImg.png';
+import atharHomeImg from '../assets/atharHomeImg.png';
+import atharAboutImg from '../assets/atharAboutImg.png';
+import atharProgramsImg from '../assets/atharProgramsImg.png';
+import atharDonateImg from '../assets/atharDonateImg.png';
+import atharContactImg from '../assets/atharContactImg.png';
+import etaratImg from '../assets/etaratImg.png';
+import etaratHeroImg from '../assets/etaratHeroImg.png';
+import etaratFeaturesImg from '../assets/etaratFeaturesImg.png';
+// 
+import etaratHowItWorksImg from '../assets/etaratHowItWorksImg.png';
+import etaratBenefitsImg from '../assets/etaratBenefitsImg.png';
+import etaratCTAImg from '../assets/etaratCTAImg.png';
 
+
+ //   etaratImg,
+  //  etaratHeroImg,
+// etaratFeaturesImg,
+// etaratHowItWorksImg,
+// etaratBenefitsImg,
+// etaratCTAImg
 export const projects = [
   {
     title: 'SmartBite',
     image: smartbiteImg,
+    gallery: [smartbiteImg, smartBiteAgentImg, smartBiteAssistantImg, smartBiteDashboardImg, smartBiteNotificationsImg, smartBiteOrdersImg],
     category: 'Full Stack',
     slug: 'smartbite',
     featured: true,
@@ -34,6 +82,7 @@ export const projects = [
   {
     title: 'Accounting Company Website',
     image: accountingImg,
+    gallery: [accountingImg, accountingScreenshot1Img, accountingScreenshot2Img, accountingScreenshot3Img],
     category: 'Frontend',
     slug: 'accounting-company',
     description:
@@ -57,6 +106,7 @@ export const projects = [
   {
     title: 'Users Management App',
     image: usersImg,
+    gallery: [usersImg],
     category: 'Full Stack',
     slug: 'users-management',
     description:
@@ -80,6 +130,7 @@ export const projects = [
   {
     title: 'Educational Website',
     image: eduhubImg,
+    gallery: [eduhubImg, eduHubScreenshotImg],
     category: 'Frontend',
     slug: 'eduhub',
     description:
@@ -103,6 +154,7 @@ export const projects = [
   {
     title: 'Donation Platform',
     image: donationImg,
+    gallery: [donationImg],
     category: 'Backend',
     slug: 'donation-platform',
     description:
@@ -125,6 +177,17 @@ export const projects = [
   {
   title: 'Movie App',
   image: movieImg,
+  gallery: [
+    movieImg,
+    movieScreenshot1Img,
+    movieScreenshot2Img,
+    movieScreenshot3Img,
+    movieScreenshot4Img,
+    movieScreenshot5Img,
+    movieScreenshot6Img,
+    movieScreenshot7Img,
+    movieScreenshot8Img,
+  ],
   category: 'Frontend',
   slug: 'movie-app',
   description:
@@ -179,9 +242,108 @@ export const projects = [
   futureImprovements:
     'Add user authentication, favorite movies, watchlist functionality, movie trailers, pagination, filtering by genres, dark mode, and offline caching for improved user experience.'
 },
+
+{
+  title: 'Athar Charity Platform',
+
+  image: atharImg,
+
+  gallery: [
+    atharImg,
+    atharHomeImg,
+    atharAboutImg,
+    atharProgramsImg,
+    atharDonateImg,
+    atharContactImg
+  ],
+
+  category: 'Frontend',
+
+  slug: 'athar-charity',
+
+  description:
+    'A modern charity platform designed to showcase humanitarian initiatives, encourage donations, and provide a seamless user experience for supporters and beneficiaries.',
+
+  problem:
+    'The organization needed a professional digital presence that clearly communicates its mission, builds trust with visitors, and makes it easy for users to explore programs and contribute.',
+
+  solution:
+    'I designed and developed a clean, responsive website with intuitive navigation, engaging visual sections, and a structured information hierarchy to improve accessibility and encourage user engagement.',
+
+  features: [
+    'Modern landing page',
+    'Responsive design',
+    'About organization section',
+    'Programs & initiatives showcase',
+    'Donation call-to-action',
+    'Statistics section',
+    'Contact section',
+    'Smooth scrolling navigation',
+    'Reusable React components',
+    'Clean and accessible UI'
+  ],
+
+  responsibilities: [
+    'UI/UX implementation',
+    'Responsive frontend development',
+    'Component architecture',
+    'Layout design',
+    'Performance optimization',
+    'Content organization'
+  ],
+
+  challenges: [
+    'Designing a trustworthy and engaging nonprofit website',
+    'Balancing visual storytelling with accessibility',
+    'Creating reusable components while maintaining a consistent design system'
+  ],
+
+  tech: [
+    'React',
+    'Vite',
+    'Tailwind CSS',
+    'JavaScript',
+    'Responsive Design'
+  ],
+
+  stats: [
+    'Fully Responsive',
+    'Modern UI',
+    'Fast Performance',
+    'Reusable Components'
+  ],
+
+  github: 'https://github.com/NesmaAbdel-fataha/athar',
+
+  link: 'https://athar-jade-seven.vercel.app/',
+
+  architecture:
+    'A component-based React application built with reusable UI sections, responsive layouts, and a scalable architecture that simplifies future feature expansion.',
+
+  timeline: '1 week',
+
+  teamSize: '1 developer',
+
+  futureImprovements:
+    'Integrate a secure online donation system, build an admin dashboard for managing campaigns and content, add multilingual support (Arabic & English), implement CMS integration, and enhance user engagement through volunteer registration and impact tracking.'
+},
+
  {
   title: 'CodeMentor',
   image: codementorImg,
+  gallery: [
+    codementorImg,
+    codeMentorScreenshot1Img,
+    codeMentorScreenshot2Img,
+    codeMentorScreenshot3Img,
+    codeMentorScreenshot4Img,
+    codeMentorScreenshot5Img,
+    codeMentorScreenshot6Img,
+    codeMentorScreenshot7Img,
+    codeMentorScreenshot8Img,
+    codeMentorScreenshot9Img,
+    codeMentorScreenshot10Img,
+  ],
   category: 'Frontend',
   slug: 'codementor',
   description:
@@ -236,5 +398,89 @@ export const projects = [
   teamSize: '1 developer',
   futureImprovements:
     'Integrate a backend for mentor booking, authentication, blog management, dashboard, multilingual support, dark mode, and CMS-powered content management.'
+},
+{
+  title: 'Etarat Business Website',
+
+  image: etaratImg,
+
+  gallery: [
+    etaratImg,
+   etaratHeroImg,
+etaratFeaturesImg,
+etaratHowItWorksImg,
+etaratBenefitsImg,
+etaratCTAImg,
+  ],
+
+  category: 'Frontend',
+
+  slug: 'etarat',
+
+  description:
+    'A modern corporate website designed to showcase business services, company expertise, and completed projects while providing a professional and engaging user experience.',
+
+  problem:
+    'The company needed a modern online presence that effectively presents its services, builds credibility, and makes it easy for potential clients to learn about the business and get in touch.',
+
+  solution:
+    'I developed a responsive and visually appealing website with a clean layout, reusable components, and intuitive navigation to improve user engagement and clearly communicate the company’s value.',
+
+  features: [
+    'Modern landing page',
+    'Responsive design',
+    'Company overview section',
+    'Services showcase',
+    'Projects portfolio',
+    'Call-to-action sections',
+    'Contact form',
+    'Smooth scrolling navigation',
+    'Reusable React components',
+    'Professional UI'
+  ],
+
+  responsibilities: [
+    'Frontend development',
+    'UI implementation',
+    'Responsive design',
+    'Component architecture',
+    'Performance optimization',
+    'Content organization'
+  ],
+
+  challenges: [
+    'Creating a professional business identity through UI',
+    'Maintaining consistency across all sections',
+    'Optimizing the layout for different screen sizes'
+  ],
+
+  tech: [
+    'React',
+    'Vite',
+    'Tailwind CSS',
+    'JavaScript',
+    'Responsive Design'
+  ],
+
+  stats: [
+    'Fully Responsive',
+    'Modern Design',
+    'Fast Performance',
+    'Reusable Components'
+  ],
+
+  github: 'https://github.com/NesmaAbdel-fataha/etarat',
+
+  link: 'https://etarat.vercel.app/',
+
+  architecture:
+    'A scalable component-based React application with reusable UI sections, responsive layouts, and a clean architecture for easy maintenance and future expansion.',
+
+  timeline: '1 week',
+
+  teamSize: '1 developer',
+
+  futureImprovements:
+    'Add a CMS for content management, integrate multilingual support, improve SEO, implement project filtering, and add advanced animations and performance enhancements.'
 }
 ];

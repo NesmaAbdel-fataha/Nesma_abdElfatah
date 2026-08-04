@@ -1,3 +1,6 @@
+import softwareDevelopmentCertificateImg from '../assets/certificate1.PNG';
+import frontendWebDevelopmentCertificateImg from '../assets/certificate2.PNG';
+
 export const profileData = {
   hero: {
     downloadCvUrl: {
@@ -84,12 +87,12 @@ export const profileData = {
     items: [
       {
         title: 'Education',
-        period: '2021 – 2024',
+        period: '2019 – 2022',
         description: 'Bachelor of Education – Educational Technology, building a strong user-centered approach to technology and learning.',
       },
       {
         title: 'ITI Graduate',
-        period: '2023 – 2024',
+        period: '2025 – 2026',
         description: 'Completed intensive training in modern web development, full-stack workflows, and product-level implementation.',
       },
       {
@@ -107,14 +110,25 @@ export const profileData = {
 
   certificates: [
     {
-      title: 'ITI',
+      title: ' Full-stack web & Generative AI Develpment using Mearn Track',
       issuer: 'Information Technology Institute',
-      summary: 'Software development and web engineering training with practical project-based learning.',
+      date: 'May 30, 2026',
+      // image: softwareDevelopmentCertificateImg,
+      alt: 'Full-stack web & Generative AI Develpment using Mearn Track certificate from the Information Technology Institute, awarded to Nesma Abd Elfatah Amer Abdelmajeed in May 2026',
+    },
+     {
+      title: 'Software Development Fundamentals Track',
+      issuer: 'Information Technology Institute',
+      date: 'March 27, 2025',
+      image: softwareDevelopmentCertificateImg,
+      alt: 'Software Development Fundamentals Track certificate from the Information Technology Institute, awarded to Nesma Abd Elfatah Amer Abdelmajeed in March 2025',
     },
     {
-      title: 'SEF',
-      issuer: 'Summer Egypt Future',
-      summary: 'Professional development experience that strengthened my problem-solving and collaborative engineering mindset.',
+      title: 'Front-end Web Development Diploma',
+      issuer: 'Software Engineering Future (SEF)',
+      date: 'October 1, 2024',
+      image: frontendWebDevelopmentCertificateImg,
+      alt: 'Front-end Web Development Diploma certificate from Software Engineering Future, awarded to Nesma Abd Elfatah Amer Abdelmajeed in October 2024',
     },
   ],
 
