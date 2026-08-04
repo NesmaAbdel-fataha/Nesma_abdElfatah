@@ -39,12 +39,12 @@ import atharProgramsImg from '../assets/atharProgramsImg.png';
 import atharDonateImg from '../assets/atharDonateImg.png';
 import atharContactImg from '../assets/atharContactImg.png';
 import etaratImg from '../assets/etaratImg.png';
-import etaratHeroImg from '../assets/etaratHeroImg.png';
+import etaratHeroImg from '../assets/etaratHeroImg.PNG';
 import etaratFeaturesImg from '../assets/etaratFeaturesImg.png';
 // 
-import etaratHowItWorksImg from '../assets/etaratHowItWorksImg.png';
-import etaratBenefitsImg from '../assets/etaratBenefitsImg.png';
-import etaratCTAImg from '../assets/etaratCTAImg.png';
+import etaratHowItWorksImg from '../assets/etaratHowItWorksImg.PNG';
+import etaratBenefitsImg from '../assets/etaratBenefitsImg.PNG';
+import etaratCTAImg from '../assets/etaratCTAImg.PNG';
 
 
  //   etaratImg,
