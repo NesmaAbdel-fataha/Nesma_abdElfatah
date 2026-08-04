@@ -4,10 +4,10 @@ import { ArrowLeft, ArrowRight, Code2, ExternalLink, Image as ImageIcon, Monitor
 import { FaGithub } from "react-icons/fa";
 import { projects } from '../data/project';
 import SectionHeading from './SectionHeading';
-import agent from "../assets/agent.PNG";
-import order from "../assets/order.PNG";
-import aiAssistant from "../assets/ai asstent.PNG";
-import notification from "../assets/notif.PNG";
+import agent from "../assets/agent.png";
+import order from "../assets/order.png";
+import aiAssistant from "../assets/ai asstent.png";
+import notification from "../assets/notif.png";
 const project = projects.find((item) => item.title === 'SmartBite');
 
 const galleryImages = [

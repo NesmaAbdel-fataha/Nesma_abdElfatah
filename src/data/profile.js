@@ -1,5 +1,5 @@
-import softwareDevelopmentCertificateImg from '../assets/certificate1.PNG';
-import frontendWebDevelopmentCertificateImg from '../assets/certificate2.PNG';
+import softwareDevelopmentCertificateImg from '../assets/certificate1.png';
+import frontendWebDevelopmentCertificateImg from '../assets/certificate2.png';
 
 export const profileData = {
   hero: {
