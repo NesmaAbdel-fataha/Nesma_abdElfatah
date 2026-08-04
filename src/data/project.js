@@ -7,7 +7,7 @@ import movieImg from '../assets/mv1.png';
 import codementorImg from '../assets/codeM1.png';
 import smartBiteAgentImg from '../assets/agent.png';
 import smartBiteAssistantImg from '../assets/ai asstent.png';
-import smartBiteDashboardImg from '../assets/nng.png';
+
 import smartBiteNotificationsImg from '../assets/notif.png';
 import smartBiteOrdersImg from '../assets/order.png';
 import eduHubScreenshotImg from '../assets/eduhub.png';
@@ -57,7 +57,7 @@ export const projects = [
   {
     title: 'SmartBite',
     image: smartbiteImg,
-    gallery: [smartbiteImg, smartBiteAgentImg, smartBiteAssistantImg, smartBiteDashboardImg, smartBiteNotificationsImg, smartBiteOrdersImg],
+    gallery: [smartbiteImg, smartBiteAgentImg, smartBiteAssistantImg,  smartBiteNotificationsImg, smartBiteOrdersImg],
     category: 'Full Stack',
     slug: 'smartbite',
     featured: true,
