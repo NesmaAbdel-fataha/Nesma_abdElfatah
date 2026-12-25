@@ -417,8 +417,8 @@ export default function CaseStudy() {
           {/* Lessons Learned */}
           <DetailCard title="Lessons Learned" icon={Compass}>
             <p>
-              {project.title} proved that strong architectural foundations and robust API modeling are essential to prevent feature creep. 
-              Implementing clean, reusable components and validating edge cases early in the design cycle accelerated development and reduced deployment overhead.
+              {project.lessons ||
+                `${project.title} proved that strong architectural foundations and robust API modeling are essential to prevent feature creep. Implementing clean, reusable components and validating edge cases early in the design cycle accelerated development and reduced deployment overhead.`}
             </p>
           </DetailCard>
 

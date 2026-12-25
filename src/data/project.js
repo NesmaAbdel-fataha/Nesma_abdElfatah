@@ -47,6 +47,10 @@ import etaratBenefitsImg from '../assets/etaratBenefitsImg.png';
 import etaratCTAImg from '../assets/etaratCTAImg.png';
 import askDocsImg from '../assets/askdocs.png';
 import askDocsEvalImg from '../assets/askdocsEval.png';
+import eduGradeImg from '../assets/edugrade.png';
+import eduGradeSegmentationImg from '../assets/edugradeSegmentation.png';
+import eduGradeEvalImg from '../assets/edugradeEval.png';
+import eduGradeEvalArImg from '../assets/edugradeEvalAr.png';
 
 
  //   etaratImg,
@@ -122,6 +126,56 @@ export const projects = [
     timeline: '3 weeks',
     teamSize: '1 developer',
     futureImprovements: 'Add per-document access for teams, run scanned PDFs through OCR, cache answers for repeated questions, and give clients a read-only answer page they can open themselves.'
+  },
+  {
+    title: 'EduGrade-AI: AI-Assisted Exam Grading',
+    image: eduGradeImg,
+    gallery: [eduGradeImg, eduGradeSegmentationImg, eduGradeEvalImg, eduGradeEvalArImg],
+    category: 'Full Stack',
+    slug: 'edugrade-ai',
+    description:
+      'An assessment workspace for teachers: upload a scanned exam sheet, the app reads the handwriting, matches every answer to the answer key, and proposes a mark the teacher reviews and approves.',
+    overview:
+      'EduGrade-AI is a grading workspace for school teachers. A teacher sets up a class and an assessment, writes the questions with their model answers and rubrics, then uploads each student\'s scanned answer sheet. The app reads the handwriting, splits it into one answer per question and proposes a mark for each one, while every score stays a proposal until the teacher approves or rejects it.',
+    problem:
+      'Marking a class set of handwritten papers takes hours, and the result is hard to use afterwards: marks end up in a notebook, and there is no quick way to see which learning outcome a class actually missed. A wrong mark is also hard to spot once it has been written down.',
+    solution:
+      'I built the whole grading workflow, not just the model call. Teachers author questions with model answers and rubrics, the app runs OCR on the scanned sheet, segments the text into per-question answers, and evaluates each answer against the rubric and its learning outcome. Every AI result arrives as a proposal the teacher approves or rejects, and the approved marks roll up into class-level learning outcome mastery.',
+    features: [
+      'Classes, students and assessments in one workspace',
+      'OCR for Arabic handwriting on scanned answer sheets',
+      'Answers segmented per question with page references',
+      'AI grading against the teacher\'s model answer and rubric',
+      'Teacher approves, rejects or re-runs every AI score',
+      'Learning outcome mastery per class',
+      'Excel import for student rosters',
+      'Arabic and English interface with RTL and dark mode'
+    ],
+    responsibilities: [
+      'Full-stack architecture (React client, Express API)',
+      'Data model for classes, assessments, papers and evaluations',
+      'OCR and LLM provider integration',
+      'Teacher review and grade finalisation flow',
+      'Arabic and English interface with RTL',
+      'Deployment and file storage setup'
+    ],
+    challenges: [
+      'Arabic-Indic numerals in the OCR output',
+      'Splitting one OCR text into reliable per-question answers',
+      'Keeping the teacher in control of every AI score',
+      'Model rate limits and retries in the middle of grading'
+    ],
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Google Gemini', 'Supabase', 'Tailwind CSS', 'Vercel'],
+    stats: ['Arabic + English', 'Handwriting OCR', 'Teacher-approved marks', 'Rubric-based grading'],
+    github: 'https://github.com/NesmaAbdel-fataha/Edu-Grade-AI',
+    link: 'https://edu-grade-ai-three.vercel.app',
+    architecture:
+      'A React client talks to an Express API that runs as a Vercel function. Classes, assessments, papers and evaluations live in MongoDB, answer-sheet images in Supabase Storage, and Gemini is called through provider wrappers for both OCR and grading, so either step can be retried or swapped without touching the workflow around it.',
+    lessons:
+      'The model output is never the product. OCR hands back one block of text with Arabic-Indic numerals in it, so segmentation had to become a step of its own, with page and text-range references a teacher can correct, rather than something I trusted the model to get right. And because a mark is a decision the teacher has to own, the AI only ever proposes: every score carries its confidence and feedback, and nothing reaches the grade until it is approved. That split also made rate limits survivable, since a throttled call can be retried per question instead of losing the whole paper.',
+    timeline: '6 weeks',
+    teamSize: '1 developer',
+    futureImprovements: 'Add a student page so pupils can open their own marked paper, queue grading so a whole class can be processed in one run, show per-question analytics across a term, and add school-level accounts for a paid plan.'
   },
   {
     title: 'Accounting Company Website',
