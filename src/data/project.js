@@ -69,6 +69,8 @@ export const projects = [
     featured: true,
     description:
       'A multilingual restaurant management and ordering platform with AI assistance, role-based access, payment flows, and admin operations designed for real business use.',
+    overview: 'SmartBite is a restaurant ordering platform with an AI assistant. Diners browse restaurants and menus, ask the assistant what fits what they want in Arabic or English, and place an order; restaurants get their own dashboard for the menu and incoming orders, and buy order credits through the platform. The backend covers authentication, role-based access, payments, and the assistant answering from the menu data of the restaurant in front of the diner.',
+    lessons: 'The payment path, not the AI, is the part that had to be right. Coming back from the payment page proves nothing, so an order only becomes paid when the Paymob webhook arrives with a valid HMAC signature, and the credit top-up runs inside a Mongo transaction with a flag so a repeated webhook cannot add the same credits twice. The assistant taught a smaller lesson: an Arabic question and an English one need the same retrieval, so language detection sits in front of the agent and every answer is grounded in the indexed menu of that restaurant rather than in what the model happens to know.',
     problem:
       'The product needed a strong operational backend for restaurant workflows while also delivering a polished customer experience across Arabic and English.',
     solution:
@@ -187,6 +189,8 @@ export const projects = [
     slug: 'accounting-company',
     description:
       'A polished business website for an accounting firm that needed a professional online presence with clear service messaging and a modern visual language.',
+    overview: 'Auditor is the website of an accounting firm. It presents the services, the team, the mission and the partner logos, and takes enquiries through a contact form; behind those pages there is an admin area where the firm signs in to see the enquiries that come through the site.',
+    lessons: 'The admin side is where this one kept breaking, and each break taught something. Login state and route protection lived in the browser, so a refresh or a second tab could leave the dashboard unreachable, and the sign-in call still points at a local API address that only exists on my machine. If I rebuilt it, the session would live in one place, the guard would read it the same way every time, and the API address would come from configuration instead of being written into the page.',
     problem:
       'The client needed a credible digital presence that reflected professionalism and trust for potential customers.',
     solution:
@@ -211,6 +215,8 @@ export const projects = [
     slug: 'users-management',
     description:
       'A CRUD-based admin application for managing user records with a clear interface and a maintainable data flow.',
+    overview: 'Users App is a small admin tool built on the Next.js App Router. You sign in with Google, then list, add, edit and delete user records, with the pages talking to server actions and route handlers rather than to a separate API.',
+    lessons: 'Two things decided the shape of this project. Sign-in came after the CRUD was already working, which is why auth sits in its own module and every page asks it for a session instead of assuming one. And the records live in an in-memory array behind a single data module, so they reset whenever the server restarts: fine for learning the App Router server actions, and the reason the next step is a real database behind that same module rather than a rewrite of the pages.',
     problem:
       'The app needed to help admins manage records efficiently without sacrificing usability or clarity.',
     solution:
@@ -235,6 +241,8 @@ export const projects = [
     slug: 'eduhub',
     description:
       'An educational platform for presenting learning content in an accessible and modern format.',
+    overview: 'Edu Hub is a front-end course catalogue built with React and Bootstrap. Courses are shown as cards with a subject, a duration and a sales count, followed by a reviews section, and the whole thing ships as a static site.',
+    lessons: 'This one is a layout exercise, and it shows. The course list is an array inside a component, so adding a course is a code change and a redeploy, and the call-to-action buttons are still placeholders. What it did give me was practice in turning a design into reusable cards and sections; what a real version needs first is content that lives outside the components.',
     problem:
       'The platform needed to make educational content feel approachable and easy to navigate.',
     solution:
@@ -259,6 +267,8 @@ export const projects = [
     slug: 'donation-platform',
     description:
       'A full-stack donation platform that supports campaign creation, secure user flows, and streamlined contribution management.',
+    overview: 'A donation platform API. Users register and sign in, browse campaigns, and create a donation against a campaign with an amount, a purpose and an optional message; a donation moves from pending to confirmed or refunded, and each step writes a notification for the donor. Admins manage the campaigns, and the API is built with Express, Mongoose and JWT.',
+    lessons: 'This was a team build, and the merge was the real test: three of us pushed separate branches into the same small API. The design lesson was about trust. The donor used to come from the request body, and we moved it to the user in the token, so a donation is always recorded against the account that is signed in; donations also got a pending, confirmed, refunded lifecycle instead of a single write, because money should never be marked received because a client said so.',
     problem:
       'The platform needed trustworthy user journeys and backend logic to handle campaign creation responsibly.',
     solution:
@@ -292,6 +302,8 @@ export const projects = [
   slug: 'movie-app',
   description:
     'A responsive movie discovery web application built with React that allows users to browse trending movies, explore detailed information, search for titles, and enjoy a seamless browsing experience through a clean and modern interface.',
+  overview: 'A movie discovery app built with React and Redux Toolkit. It loads popular films and single-movie details from TMDB, switches language for both the interface and the API results, and keeps a favourites list behind a sign-in gate, all shipped as a static build.',
+  lessons: 'The deployed build was the hard part. The same code had to run on GitHub Pages under a subpath and on Vercel at the root, which is why the Vite base path switches on the hosting environment and the router is a hash router: without that, a refresh on a nested page came back as a 404. The rest is about what a demo can honestly carry. Favourites live in Redux only and the sign-in is a token in local storage, so both reset, and the TMDB key sits in the bundle where only a read-only key belongs.',
   problem:
     'Users often struggle to discover movies efficiently across different platforms. The goal was to create a fast and intuitive application for exploring movie information in one place.',
   solution:
@@ -364,6 +376,8 @@ export const projects = [
   description:
     'A modern charity platform designed to showcase humanitarian initiatives, encourage donations, and provide a seamless user experience for supporters and beneficiaries.',
 
+  overview: 'Athar is an Arabic charity site, right-to-left from the HTML element down. It covers the foundation programmes, campaigns, success stories, volunteers and blog, and includes a donation page where a supporter picks an amount, a frequency and a payment method.',
+  lessons: 'Two constraints shaped it. Arabic right-to-left is the default rather than a translation layer, so every section is laid out for RTL from the start instead of being mirrored afterwards. And the scroll animation only works because GSAP ScrollTrigger and Lenis are wired together, with Lenis driving the updates; running each on its own loop left the pinned sections drifting out of place. The donation form is still front-end only, which is why a payment gateway is the first item on its roadmap.',
   problem:
     'The organization needed a professional digital presence that clearly communicates its mission, builds trust with visitors, and makes it easy for users to explore programs and contribute.',
 
@@ -448,6 +462,8 @@ export const projects = [
   slug: 'codementor',
   description:
     'A modern and responsive landing page designed for a programming mentorship platform. The website showcases mentoring services, learning paths, features, testimonials, and contact information with a clean and engaging user experience.',
+  overview: 'CodeMentor is a landing page for a programming mentorship service, built with React and Material UI. It presents the mentoring offer, the developers available for live help, a freelance section, an about page and a contact page, in a light and a dark theme.',
+  lessons: 'Material UI made the components cheap and the consistency expensive. Every colour has to come from one theme object with a light and a dark palette, because a single hard-coded grey breaks dark mode, so the theme became the place where the design lived. The page has no backend either: the contact form validates and shows a success message without sending anything, and the log-in and sign-up buttons are placeholders. That is the honest boundary of a landing page.',
   problem:
     'The goal was to build a professional landing page that clearly presents the platform, attracts potential learners, and provides an intuitive user experience across all devices.',
   solution:
@@ -520,6 +536,8 @@ etaratCTAImg,
   description:
     'A modern corporate website designed to showcase business services, company expertise, and completed projects while providing a professional and engaging user experience.',
 
+  overview: 'Etarat is a one-product Arabic landing page for a portable smart tire inflator sold direct. It explains the product, how it works, its features and its benefits, and drives to an order call to action at a fixed price with free shipping and cash on delivery.',
+  lessons: 'A single-product page is mostly persuasion, and that changes the work: there is no app behind it, so the effort went into the order path, the copy and the structure rather than into features, and the SEO and Open Graph tags are written by hand in the HTML. The lesson I would carry forward is to keep the copy out of the components. Right now the text sits inside the JSX, so changing a price means a deploy.',
   problem:
     'The company needed a modern online presence that effectively presents its services, builds credibility, and makes it easy for potential clients to learn about the business and get in touch.',
 
