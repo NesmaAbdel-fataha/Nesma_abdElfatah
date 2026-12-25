@@ -45,6 +45,8 @@ import etaratFeaturesImg from '../assets/etaratFeaturesImg.png';
 import etaratHowItWorksImg from '../assets/etaratHowItWorksImg.png';
 import etaratBenefitsImg from '../assets/etaratBenefitsImg.png';
 import etaratCTAImg from '../assets/etaratCTAImg.png';
+import askDocsImg from '../assets/askdocs.png';
+import askDocsEvalImg from '../assets/askdocsEval.png';
 
 
  //   etaratImg,
@@ -78,6 +80,48 @@ export const projects = [
     timeline: '3 months',
     teamSize: '3 developers',
     futureImprovements: 'Optimize database query caching, implement a Redis store for session management, and refine the AI model fine-tuning for restaurant-specific menus.'
+  },
+  {
+    title: 'Ask Docs: Arabic Document Q&A',
+    image: askDocsImg,
+    gallery: [askDocsImg, askDocsEvalImg],
+    category: 'Full Stack',
+    slug: 'ask-docs',
+    description: 'An Arabic-first app where a business uploads its own documents and staff ask questions in Egyptian Arabic; every answer comes back with the source file name and page number, or a clear not-found instead of a guess.',
+    overview: 'Ask Docs is an Arabic-first question answering app for business documents. A company uploads its own files, and staff ask questions in Egyptian Arabic and get answers built only from those files, each one stamped with the source file name and page number. When the answer is not in the documents, the app says so instead of guessing.',
+    problem: 'Client documents such as booking terms, product catalogues and contracts are long, and pulling one answer out of them takes time. A confident chatbot answer that cites nothing is worse than no answer for staff who have to act on it with a customer.',
+    solution: 'I built a retrieval-augmented app that indexes the uploaded files, finds the passages that match the question, and answers only from them, showing the file name and page for every answer and refusing when the information is not in the documents.',
+    features: [
+      'Arabic-first RTL interface',
+      'PDF, DOCX, TXT and MD uploads up to 15 MB',
+      'Every answer shows the file name and page number',
+      'Explicit not-found answer instead of guessing',
+      'Chat page with suggested questions',
+      'Evaluation report with a result per question',
+      'Gemini answers with a local fallback',
+      'Scanned files flagged as needing OCR'
+    ],
+    responsibilities: [
+      'Full-stack architecture',
+      'Document parsing and chunking',
+      'Retrieval and answer grounding',
+      'Arabic RTL interface',
+      'Evaluation harness',
+      'Deployment and database setup'
+    ],
+    challenges: [
+      'Keeping answers grounded in the uploaded files only',
+      'Arabic questions written in Egyptian dialect',
+      'Page-accurate citations across PDF and DOCX',
+      'Handling model rate limits with a working fallback'
+    ],
+    tech: ['Next.js', 'React', 'Node.js', 'Google Gemini', 'PostgreSQL', 'RAG', 'Vercel'],
+    stats: ['100% eval accuracy', '45 eval questions', 'Page-level citations', 'Arabic RTL'],
+    link: 'https://ask-docs-ar.vercel.app',
+    architecture: 'A Next.js app whose server routes parse and chunk each upload, store the chunks with their page metadata in PostgreSQL, retrieve the closest passages for a question, and ask Gemini to answer from those passages only, so every answer can point back to its file and page.',
+    timeline: '3 weeks',
+    teamSize: '1 developer',
+    futureImprovements: 'Add per-document access for teams, run scanned PDFs through OCR, cache answers for repeated questions, and give clients a read-only answer page they can open themselves.'
   },
   {
     title: 'Accounting Company Website',

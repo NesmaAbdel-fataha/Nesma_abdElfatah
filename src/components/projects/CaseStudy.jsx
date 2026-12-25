@@ -208,8 +208,8 @@ export default function CaseStudy() {
         <section className="mt-8 grid gap-6 md:grid-cols-2">
           <DetailCard title="Overview" icon={Compass}>
             <p>
-              {project.title} was built to resolve key business workflows. It provides a structured, modern portal
-              with clean operational rules, reliable data manipulation, and user-centric navigation schemas.
+              {project.overview ||
+                `${project.title} was built to resolve key business workflows. It provides a structured, modern portal with clean operational rules, reliable data manipulation, and user-centric navigation schemas.`}
             </p>
           </DetailCard>
 
