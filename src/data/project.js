@@ -123,6 +123,8 @@ export const projects = [
     stats: ['100% eval accuracy', '45 eval questions', 'Page-level citations', 'Arabic RTL'],
     link: 'https://ask-docs-ar.vercel.app',
     architecture: 'A Next.js app whose server routes parse and chunk each upload, store the chunks with their page metadata in PostgreSQL, retrieve the closest passages for a question, and ask Gemini to answer from those passages only, so every answer can point back to its file and page.',
+    lessons:
+      'Most of the work turned out to sit around the model rather than inside it. The questions come in Egyptian Arabic while the documents are written in formal Arabic or English, so retrieval has to close that gap before the model sees anything, and the page number has to survive chunking, otherwise a correct answer is still unusable. Building the evaluation harness changed the rest: it scores refusal as its own category, so a clear not-found became a real, tested answer instead of an empty state, and because it counted the four answers served by the local fallback after the per-minute limit hit, the fallback had to be measured as strictly as the primary model.',
     timeline: '3 weeks',
     teamSize: '1 developer',
     futureImprovements: 'Add per-document access for teams, run scanned PDFs through OCR, cache answers for repeated questions, and give clients a read-only answer page they can open themselves.'
