@@ -4,10 +4,8 @@ import frontendWebDevelopmentCertificateImg from '../assets/certificate2.png';
 export const profileData = {
   hero: {
     downloadCvUrl: {
-      direct:
-        'https://drive.google.com/uc?export=download&id=1W-8Cyl1tfMWJILNI7zWBFSpTd_g7myvD',
-      view:
-        'https://drive.google.com/file/d/1W-8Cyl1tfMWJILNI7zWBFSpTd_g7myvD/view?usp=drive_link',
+      direct: '/Nesma_Abdelfattah_CV.pdf',
+      view: '/Nesma_Abdelfattah_CV.pdf',
     },
     coreStack: ['React', 'Node.js', 'Express', 'MongoDB', 'AI APIs', 'REST APIs'],
   },
