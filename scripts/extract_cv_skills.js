@@ -15,7 +15,7 @@ const pdfParse =
 const repoRoot = path.resolve(process.cwd());
 
 
-const CV_PDF_PATH = path.join(repoRoot, 'src', 'Nesma_Abdelfattah_CV.pdf');
+const CV_PDF_PATH = path.join(repoRoot, 'public', 'Nesma_Abdelfattah_CV.pdf');
 const OUT_JSON_PATH = path.join(repoRoot, 'src', 'data', 'cv-extracted.json');
 
 function normalizeText(s) {
@@ -204,7 +204,7 @@ async function main() {
 
   const out = {
     generatedAt: new Date().toISOString(),
-    source: 'src/Nesma_Abdelfattah_CV.pdf',
+    source: 'public/Nesma_Abdelfattah_CV.pdf',
     skills,
     about,
   };

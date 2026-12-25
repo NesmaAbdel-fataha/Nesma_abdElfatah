@@ -150,7 +150,7 @@ function HomePage() {
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
 
-                  <a href={profileData.hero.downloadCvUrl.direct} target="_blank" rel="noreferrer" className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold shadow-xs transition hover:-translate-y-0.5 ${isDark ? 'border-slate-700 bg-slate-900/80 text-slate-200 hover:border-orange-500/30 hover:bg-orange-500/10' : 'border-slate-200 bg-white text-slate-700 hover:border-orange-200 hover:bg-orange-50/70'}`}>
+                  <a href={profileData.hero.downloadCvUrl.direct} download="Nesma_Abdelfattah_CV.pdf" target="_blank" rel="noreferrer" className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold shadow-xs transition hover:-translate-y-0.5 ${isDark ? 'border-slate-700 bg-slate-900/80 text-slate-200 hover:border-orange-500/30 hover:bg-orange-500/10' : 'border-slate-200 bg-white text-slate-700 hover:border-orange-200 hover:bg-orange-50/70'}`}>
                     <Download className="h-3.5 w-3.5" />
                     Resume
                   </a>

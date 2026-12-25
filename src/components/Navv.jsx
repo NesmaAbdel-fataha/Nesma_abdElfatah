@@ -105,6 +105,7 @@ export default function Navv({ activeSection = 'home' }) {
           {/* Resume Button - visible on >= 768px (enough space), hidden on mobile */}
           <a 
             href={profileData.hero.downloadCvUrl.direct} 
+            download="Nesma_Abdelfattah_CV.pdf"
             target="_blank" 
             rel="noreferrer" 
             className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-orange-650 to-orange-500 px-4 py-2 text-xs font-bold text-white shadow-[0_6px_20px_rgba(249,115,22,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(249,115,22,0.22)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-600/40"
@@ -179,6 +180,7 @@ export default function Navv({ activeSection = 'home' }) {
                 {/* Mobile-only Resume Button (shown inside menu on screens < 768px) */}
                 <a
                   href={profileData.hero.downloadCvUrl.direct}
+                  download="Nesma_Abdelfattah_CV.pdf"
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setIsOpen(false)}
