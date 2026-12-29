@@ -76,7 +76,7 @@ export default function ProjectCard({ project, index = 0 }) {
 
       {/* Card Actions (3 Buttons aligned at the bottom) */}
       <div className="mt-6 pt-4 border-t border-slate-100/50 dark:border-slate-800/50">
-        <div className="grid grid-cols-3 gap-2">
+        <div className={`grid gap-2 ${project.hideLiveDemo ? 'grid-cols-2' : 'grid-cols-3'}`}>
           {/* View Case Study */}
           <Link 
             to={`/projects/${project.slug}`} 
@@ -87,19 +87,21 @@ export default function ProjectCard({ project, index = 0 }) {
           </Link>
 
           {/* Live Demo */}
-          <a 
-            href={project.link || '#'} 
-            target="_blank" 
-            rel="noreferrer"
-            className={`inline-flex h-9 items-center justify-center gap-1 rounded-lg border px-1 text-center text-[10px] font-bold transition hover:-translate-y-0.5 ${
-              isDark 
-                ? 'border-slate-700 bg-slate-800/60 text-slate-200 hover:border-orange-500 hover:text-orange-400 hover:bg-orange-500/5' 
-                : 'border-slate-200 bg-white text-slate-700 hover:border-orange-200 hover:text-orange-700 hover:bg-orange-50/20'
-            }`}
-          >
-            <ExternalLink className="w-3.5 h-3.5 text-orange-500" />
-            <span>Live Demo</span>
-          </a>
+          {!project.hideLiveDemo && (
+            <a 
+              href={project.link || '#'} 
+              target="_blank" 
+              rel="noreferrer"
+              className={`inline-flex h-9 items-center justify-center gap-1 rounded-lg border px-1 text-center text-[10px] font-bold transition hover:-translate-y-0.5 ${
+                isDark 
+                  ? 'border-slate-700 bg-slate-800/60 text-slate-200 hover:border-orange-500 hover:text-orange-400 hover:bg-orange-500/5' 
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-orange-200 hover:text-orange-700 hover:bg-orange-50/20'
+              }`}
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-orange-500" />
+              <span>Live Demo</span>
+            </a>
+          )}
 
           {/* GitHub */}
           <a 
